@@ -63,7 +63,7 @@ jobs:
           gh api "repos/$TASKS_REPO/contents/people.md" -H "Accept: application/vnd.github.raw" > ctx/people.md 2>/dev/null || true
           gh api "repos/$TASKS_REPO/issues/$ISSUE" --jq '[.labels[].name|select(startswith("fix-round-"))|ltrimstr("fix-round-")|tonumber]|max // 0' > ctx/fix-round
           branch=$(grep -m1 -oE '^branch:[[:space:]]*\S+' ctx/task.md | sed -E 's/^branch:[[:space:]]*//')
-          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch")
+          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch" | head -1)
           [ -n "$branch" ] && [ -n "$key" ] || { echo "task has no branch line"; exit 1; }
           echo "::add-mask::$branch"; echo "::add-mask::$key"; echo "::add-mask::${branch##*/}"
           echo "BRANCH=$branch" >> "$GITHUB_ENV"; echo "KEY=$key" >> "$GITHUB_ENV"
@@ -311,7 +311,7 @@ jobs:
           mkdir -p ctx/figma shots
           gh api "repos/$TASKS_REPO/issues/$ISSUE" --jq .body > ctx/task.md
           branch=$(grep -m1 -oE '^branch:[[:space:]]*\S+' ctx/task.md | sed -E 's/^branch:[[:space:]]*//')
-          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch")
+          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch" | head -1)
           echo "::add-mask::$branch"; echo "::add-mask::$key"; echo "::add-mask::${branch##*/}"
           echo "BRANCH=$branch" >> "$GITHUB_ENV"; echo "KEY=$key" >> "$GITHUB_ENV"
           keys=$(grep -oE '(US|UTD|UOB)-[0-9]+' ctx/task.md | sort -u | tr '\n' ' '); for k in $keys; do echo "::add-mask::$k"; done
@@ -502,7 +502,7 @@ jobs:
           mkdir -p ctx/figma shots
           gh api "repos/$TASKS_REPO/issues/$ISSUE" --jq .body > ctx/task.md
           branch=$(grep -m1 -oE '^branch:[[:space:]]*\S+' ctx/task.md | sed -E 's/^branch:[[:space:]]*//')
-          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch")
+          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch" | head -1)
           echo "::add-mask::$branch"; echo "::add-mask::$key"; echo "::add-mask::${branch##*/}"
           echo "BRANCH=$branch" >> "$GITHUB_ENV"; echo "KEY=$key" >> "$GITHUB_ENV"
           keys=$(grep -oE '(US|UTD|UOB)-[0-9]+' ctx/task.md | sort -u | tr '\n' ' '); for k in $keys; do echo "::add-mask::$k"; done
@@ -701,7 +701,7 @@ jobs:
         run: |
           mkdir -p ctx/figma qc
           branch=$(gh api "repos/$TASKS_REPO/issues/$ISSUE" --jq .body | grep -m1 -oE '^branch:[[:space:]]*\S+' | sed -E 's/^branch:[[:space:]]*//')
-          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch")
+          key=$(grep -m1 -oE '(US|UTD|UOB)-[0-9]+' <<<"$branch" | head -1)
           echo "::add-mask::$branch"; echo "::add-mask::$key"; echo "::add-mask::${branch##*/}"
           echo "KEY=$key" >> "$GITHUB_ENV"
           keys=$(gh api "repos/$TASKS_REPO/issues/$ISSUE" --jq .body | grep -oE '(US|UTD|UOB)-[0-9]+' | sort -u); for k in $keys; do echo "::add-mask::$k"; done
