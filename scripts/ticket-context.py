@@ -98,7 +98,10 @@ for k, f in list(seen.items()):
     except Exception as e:  # a bad CQL word must not stop the run
         print("confluence skip:", type(e).__name__)
 for cid, title in pages.items():
-    body = get(f"/wiki/rest/api/content/{cid}?expand=body.storage,version")
+    try:
+        body = get(f"/wiki/rest/api/content/{cid}?expand=body.storage,version")
+    except Exception as e:  # deleted/archived page (410) must not stop the run
+        print("confluence page skip:", type(e).__name__); continue
     text = strip_html(body["body"]["storage"]["value"])
     figma.update(re.findall(r"https://www\.figma\.com/[^\s|\]\)\"]+", text))
     sections.append(f"## Confluence {cid}: {title} (v{body['version']['number']}, {body['version']['when'][:10]})\n"
