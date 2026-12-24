@@ -8,7 +8,7 @@
 #   ~/.claude/jira-members.json                    {"<alias>": "<Jira accountId>"}
 #   ~/.config/cutcut/google-oauth.json             {client_id, client_secret, refresh_token} (Sheets scope)
 set -euo pipefail
-REPO="${1:-unity-chat-choi/percy-dancing-in-the-dark}"
+REPO="${1:-cutcut-four/percy-dancing-in-the-dark}"
 ENV_FILE="${RUNNER_ENV:-$HOME/.config/cutcut/uniscore-runner-secrets.env}"
 
 gh auth status >/dev/null 2>&1 || { echo "Run: gh auth login" >&2; exit 1; }

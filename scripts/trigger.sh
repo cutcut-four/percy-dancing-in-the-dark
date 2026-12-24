@@ -4,7 +4,7 @@
 # Weekdays only for shifts/daily. Marks in ~/.cache/percy-trigger so each slot fires once per day.
 set -uo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
-R="${RUNNER_REPO:-unity-chat-choi/percy-dancing-in-the-dark}"; M="$HOME/.cache/percy-trigger"; mkdir -p "$M"
+R="${RUNNER_REPO:-cutcut-four/percy-dancing-in-the-dark}"; M="$HOME/.cache/percy-trigger"; mkdir -p "$M"
 D=$(TZ=Asia/Ho_Chi_Minh date +%F); H=$(TZ=Asia/Ho_Chi_Minh date +%H%M); DOW=$(TZ=Asia/Ho_Chi_Minh date +%u)
 once() { [ -e "$M/$D-$1" ] && return 1; touch "$M/$D-$1"; }
 shift_running() { [ "$(gh api "repos/$R/actions/workflows/shift.yml/runs?status=in_progress" --jq .total_count 2>/dev/null)" != 0 ]; }

@@ -6,7 +6,7 @@
 # Reads ~/.config/cutcut/uniscore-runner-secrets.env (TASKS_REPO, JIRA_*). Needs gh logged in.
 set -euo pipefail
 BRANCH="${1:?branch required}"; ACCOUNT="${2:-auto}"; MODEL="${3:-opus}"; shift $(( $# < 3 ? $# : 3 )); NOTES="$*"
-RUNNER="${RUNNER_REPO:-unity-chat-choi/percy-dancing-in-the-dark}"
+RUNNER="${RUNNER_REPO:-cutcut-four/percy-dancing-in-the-dark}"
 set -a; . "${RUNNER_ENV:-$HOME/.config/cutcut/uniscore-runner-secrets.env}"; set +a
 KEY=$(grep -oE '(US|UTD|UOB)-[0-9]+' <<<"$BRANCH" | head -1)
 [ -n "$KEY" ] || { echo "No Jira key in branch name" >&2; exit 2; }

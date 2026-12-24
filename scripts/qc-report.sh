@@ -66,7 +66,7 @@ urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{os.
 PYA
 fi
 # QC found bugs in this ticket (or bugs that block it): open a fix round on the runner branch, then QC again (max 2 rounds).
-python3 -I - "$ISSUE" "$P" "${RUNNER_REPO:-unity-chat-choi/percy-dancing-in-the-dark}" <<'PYB' || true
+python3 -I - "$ISSUE" "$P" "${RUNNER_REPO:-cutcut-four/percy-dancing-in-the-dark}" <<'PYB' || true
 import json, os, sys, urllib.request
 n, p, runner = sys.argv[1:4]
 v = json.load(open("ctx/verdict.json"))
