@@ -23,5 +23,5 @@ PY
 BODY=$(printf 'branch: %s\njira: %s/browse/%s\n\n## Ghi chú\n%s\n' "$BRANCH" "${JIRA_URL%/}" "$KEY" "${NOTES:-Làm tiếp phần WIP trên nhánh theo ticket Jira, so với Figma, chạy verify/jest, viết báo cáo.}")
 URL=$(gh issue create -R "$TASKS_REPO" --title "$KEY $SUMMARY" --body "$BODY" --label todo)
 N=${URL##*/}
-gh workflow run ticket.yml -R "$RUNNER" -f issue="$N" -f account="$ACCOUNT" -f model="$MODEL" -f agent="${AGENT:-codex}" >/dev/null
+gh workflow run ticket.yml -R "$RUNNER" -f issue="$N" -f account="$ACCOUNT" -f model="$MODEL" -f agent="${AGENT:-claude}" >/dev/null
 echo "task #$N started: $URL"
